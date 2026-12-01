@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Canva.OpenApiClient.Models
 {
     /// <summary>
-    /// Save the generated image as an image asset in the user&apos;s Canva account. The asset appearsin the user&apos;s Uploads, and the generated image in the result includes the `asset`alongside its download `url`.
+    /// Save the generated image as an image asset in the user&apos;s Canva account. The generated imagein the result includes the `asset` alongside its download `url`.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ImageGenerationAssetUploadUploadImageGenerationAssetUpload : global::Soenneker.Canva.OpenApiClient.Models.ImageGenerationAssetUpload, IParsable

@@ -6761,6 +6761,12 @@
         },
         "security": [
           {
+            "oauthClientCredentials": [
+              "service:asset:read",
+              "service:asset:write"
+            ]
+          },
+          {
             "oauthAuthCode": [
               "asset:read",
               "asset:write"
@@ -6898,6 +6904,11 @@
           }
         },
         "security": [
+          {
+            "oauthClientCredentials": [
+              "service:asset:read"
+            ]
+          },
           {
             "oauthAuthCode": [
               "asset:read"
@@ -19312,7 +19323,7 @@
                 "example": "Red apple on a wooden table"
               }
             },
-            "description": "Save the generated image as an image asset in the user\u0027s Canva account. The asset appears\nin the user\u0027s Uploads, and the generated image in the result includes the \u0060asset\u0060\nalongside its download \u0060url\u0060."
+            "description": "Save the generated image as an image asset in the user\u0027s Canva account. The generated image\nin the result includes the \u0060asset\u0060 alongside its download \u0060url\u0060."
           }
         ]
       },
@@ -24740,7 +24751,7 @@
           "example": "Red apple on a wooden table"
         }
       },
-      "description": "Save the generated image as an image asset in the user\u0027s Canva account. The asset appears\nin the user\u0027s Uploads, and the generated image in the result includes the \u0060asset\u0060\nalongside its download \u0060url\u0060."
+      "description": "Save the generated image as an image asset in the user\u0027s Canva account. The generated image\nin the result includes the \u0060asset\u0060 alongside its download \u0060url\u0060."
     },
     "BackgroundRemovalImageTransformation": {
       "required": [

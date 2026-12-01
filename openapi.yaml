@@ -5122,6 +5122,9 @@ paths:
                 $ref: '#/components/schemas/Error'
           description: Error Response
       security:
+      - oauthClientCredentials:
+        - service:asset:read
+        - service:asset:write
       - oauthAuthCode:
         - asset:read
         - asset:write
@@ -5226,6 +5229,8 @@ paths:
                 $ref: '#/components/schemas/Error'
           description: Error Response
       security:
+      - oauthClientCredentials:
+        - service:asset:read
       - oauthAuthCode:
         - asset:read
       tags:
@@ -13847,9 +13852,8 @@ components:
       type: object
     UploadImageGenerationAssetUpload:
       description: |-
-        Save the generated image as an image asset in the user's Canva account. The asset appears
-        in the user's Uploads, and the generated image in the result includes the `asset`
-        alongside its download `url`.
+        Save the generated image as an image asset in the user's Canva account. The generated image
+        in the result includes the `asset` alongside its download `url`.
       properties:
         type:
           enum:

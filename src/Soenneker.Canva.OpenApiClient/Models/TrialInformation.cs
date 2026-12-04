@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Canva.OpenApiClient.Models
 {
     /// <summary>
-    /// WARNING: Trials and trial information are a [preview feature](https://www.canva.dev/docs/apps/rest-apis/#preview-apis).There might be unannounced breaking changes to this feature which won&apos;t produce a new API version.Trial information for non-qualifying users. Non-qualifying users have a limited number ofresize uses. Once the trial is exhausted, users must upgrade to a Canva plan with premiumfeatures (such as Canva Pro) to continue using the Resize API.
+    /// WARNING: Trials and trial information are a [preview feature](https://www.canva.dev/docs/apps/rest-apis/#preview-apis).There might be unannounced breaking changes to this feature which won&apos;t produce a new API version.The Resize API doesn&apos;t currently offer a trial. This object might still be returned for someresize jobs, with `uses_remaining` set to `0`. To use the Resize API, users must be on a Canvaplan with premium features (such as Canva Pro).
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TrialInformation : IAdditionalDataHolder, IParsable

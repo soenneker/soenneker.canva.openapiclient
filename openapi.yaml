@@ -1191,6 +1191,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/CreateDesignAutofillJobRequest'
+        required: true
       responses:
         "200":
           content:
@@ -2376,6 +2377,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/CreateDesignRequest'
+        required: true
       responses:
         "200":
           content:
@@ -2770,6 +2772,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/CreatePrintPartnerDesignRequest'
+        required: true
       responses:
         "200":
           content:
@@ -3938,6 +3941,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/CreateDesignExportJobRequest'
+        required: true
       responses:
         "200":
           content:
@@ -4064,6 +4068,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/CreatePrintPartnerDesignExportJobRequest'
+        required: true
       responses:
         "200":
           content:
@@ -4574,6 +4579,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/MoveFolderItemRequest'
+        required: true
       responses:
         "204":
           description: OK
@@ -4735,6 +4741,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/CreateImageGenerationJobRequest'
+        required: true
       responses:
         "200":
           content:
@@ -5032,6 +5039,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/CreateImageTransformationJobRequest'
+        required: true
       responses:
         "200":
           content:
@@ -5828,6 +5836,7 @@ paths:
                 height: 1500
             schema:
               $ref: '#/components/schemas/CreateDesignResizeJobRequest'
+        required: true
       responses:
         "200":
           content:
@@ -8184,6 +8193,7 @@ components:
           description: An opaque identifier for the viewer. Use this value when filtering
             page view results by viewer.
           example: b2d44753-f996-46ff-8f01-d4143911550f
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         user:
           allOf:
@@ -8429,6 +8439,7 @@ components:
           description: The page ID. This is omitted for design types that do not support
             page IDs.
           example: PBBKfZml7MRHRQVw
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         total_view_duration_seconds:
           description: "The total time spent viewing this page, in seconds."
@@ -8474,6 +8485,7 @@ components:
         link_id:
           description: The ID of the trackable link.
           example: hddb98a3716
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         name:
           description: The user-visible name of the trackable link.
@@ -8598,6 +8610,7 @@ components:
         id:
           description: The ID of the asset.
           example: Msd59349ff
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         name:
           description: The name of the asset.
@@ -8723,6 +8736,7 @@ components:
         id:
           description: The ID of the asset.
           example: Msd59349ff
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         name:
           description: The name of the asset.
@@ -8813,6 +8827,7 @@ components:
         id:
           description: The ID of the asset upload job.
           example: e08861ae-3b29-45db-8dc1-1fe0bf7f1cc8
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         status:
           $ref: '#/components/schemas/AssetUploadStatus'
@@ -9475,6 +9490,7 @@ components:
           description: ID of the asynchronous job that is creating the design using
             the provided data.
           example: 450a76e7-f96f-43ae-9c37-0e1ce492ac72
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         status:
           $ref: '#/components/schemas/DesignAutofillStatus'
@@ -9948,6 +9964,7 @@ components:
 
             You can use this ID to create replies to the comment using the [Create reply API](https://www.canva.dev/docs/apps/rest-apis/reference/comments/create-reply/).
           example: KeAbiEAjZEj
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         attached_to:
           $ref: '#/components/schemas/CommentObject'
@@ -10008,6 +10025,7 @@ components:
         id:
           description: The ID of the comment.
           example: KeAZEAjijEb
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         attached_to:
           $ref: '#/components/schemas/CommentObject'
@@ -10049,6 +10067,7 @@ components:
             The ID of the comment thread this reply is in. This ID is the same as the `id` of the
             parent comment.
           example: KeAbiEAjZEj
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
       required:
       - author
@@ -10083,6 +10102,7 @@ components:
         design_id:
           description: The ID of the design this comment is attached to.
           example: DAFVztcvd9z
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
       required:
       - design_id
@@ -10337,10 +10357,12 @@ components:
 
             You can use this ID to create replies to the thread using the [Create reply API](https://www.canva.dev/docs/apps/rest-apis/reference/comments/create-reply/).
           example: KeAbiEAjZEj
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         design_id:
           description: The ID of the design that the discussion thread is on.
           example: DAFVztcvd9z
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         thread_type:
           $ref: '#/components/schemas/ThreadType'
@@ -10527,15 +10549,18 @@ components:
         id:
           description: The ID of the reply.
           example: KeAZEAjijEb
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         design_id:
           description: The ID of the design that the thread for this reply is attached
             to.
           example: DAFVztcvd9z
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         thread_id:
           description: The ID of the thread this reply is in.
           example: KeAbiEAjZEj
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         author:
           $ref: '#/components/schemas/User'
@@ -11350,6 +11375,9 @@ components:
             Minimum number of pages the design must have in the editor. The user cannot
             reduce the page count below this value. If both min_pages and max_pages are
             provided, min_pages must be less than or equal to max_pages.
+
+            If min_pages is less than the minimum number of pages required for the product,
+            the design is created with the product's minimum number of pages.
           format: int32
           maximum: 500
           minimum: 1
@@ -11358,7 +11386,8 @@ components:
           description: |-
             Maximum number of pages the design can have in the editor. The user cannot
             add pages beyond this value. If both min_pages and max_pages are provided,
-            min_pages must be less than or equal to max_pages.
+            min_pages must be less than or equal to max_pages. max_pages must also be
+            greater than or equal to the minimum number of pages required for the product.
           format: int32
           maximum: 500
           minimum: 1
@@ -11498,6 +11527,7 @@ components:
         id:
           description: The design ID.
           example: DAFVztcvd9z
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         title:
           description: The design title.
@@ -11602,6 +11632,7 @@ components:
         id:
           description: The design ID.
           example: DAFVztcvd9z
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         title:
           description: The design title.
@@ -11653,6 +11684,7 @@ components:
 
             Some designs might not have page IDs, in which case this property is omitted.
           example: PB2NFQ9W78kLDFCK
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         index:
           deprecated: true
@@ -13086,6 +13118,7 @@ components:
         id:
           description: The export job ID.
           example: e08861ae-3b29-45db-8dc1-1fe0bf7f1cc8
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         status:
           $ref: '#/components/schemas/DesignExportStatus'
@@ -13627,6 +13660,7 @@ components:
         id:
           description: The folder ID.
           example: FAF2lZtloor
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         name:
           description: The folder name.
@@ -13662,6 +13696,7 @@ components:
         id:
           description: The folder ID.
           example: FAF2lZtloor
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         title:
           deprecated: true
@@ -13706,6 +13741,7 @@ components:
         id:
           description: The ID of the group with permissions to access the design.
           example: dl9n9SoWoExMsw6Ri1iTg
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         display_name:
           description: The display name of the group.
@@ -14522,6 +14558,7 @@ components:
         id:
           description: The ID of the design merge job.
           example: a7by3wd-abc123
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         status:
           $ref: '#/components/schemas/DesignMergeJobStatus'
@@ -14961,6 +14998,7 @@ components:
         id:
           description: The design resize job ID.
           example: bbd8dfcd-ead1-4871-81d5-962bfec82274
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         status:
           $ref: '#/components/schemas/DesignResizeStatus'
@@ -15043,6 +15081,7 @@ components:
         id:
           description: The ID of the Canva Team.
           example: Oi2RJILTrKk0KRhRUZozX
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         display_name:
           description: The name of the Canva Team as shown in the Canva UI.
@@ -15091,6 +15130,7 @@ components:
         id:
           description: The ID of the user.
           example: uKakKUfI03Fg8k2gZ6OkT
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         display_name:
           description: The name of the user as shown in the Canva UI.
@@ -15105,10 +15145,12 @@ components:
         user_id:
           description: The ID of the user.
           example: auDAbliZ2rQNNOsUl5OLu
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         team_id:
           description: The ID of the user's Canva Team.
           example: Oi2RJILTrKk0KRhRUZozX
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
       required:
       - team_id
@@ -15121,10 +15163,12 @@ components:
         user_id:
           description: The ID of the user.
           example: auDAbliZ2rQNNOsUl5OLu
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         team_id:
           description: The ID of the user's Canva Team.
           example: Oi2RJILTrKk0KRhRUZozX
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         display_name:
           description: The name of the user as shown in the Canva UI.
@@ -15166,6 +15210,7 @@ components:
         id:
           description: The unique identifier for the notification.
           example: eb595730
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         created_at:
           description: |-

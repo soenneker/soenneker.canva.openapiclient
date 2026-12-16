@@ -9047,8 +9047,8 @@
         ],
         "type": "string",
         "description": "State of the import job for an uploaded asset.",
-        "example": "success",
         "deprecated": true,
+        "example": "success",
         "x-ms-enum": {
           "name": "ImportStatusState",
           "modelAsString": false,
@@ -9961,11 +9961,11 @@
           }
         ],
         "description": "Identifying information about the object (such as a design) that the comment is attached to.",
+        "deprecated": true,
         "example": {
           "design_id": "DAFVztcvd9z",
           "type": "design"
         },
-        "deprecated": true,
         "x-client-original-discriminator": {
           "propertyName": "type",
           "mapping": {
@@ -16510,14 +16510,14 @@
           "$ref": "#/components/schemas/TeamUser"
         },
         "description": "The Canva users mentioned in the comment.",
+        "deprecated": true,
         "example": {
           "oUnPjZ2k2yuhftbWF7873o:oBpVhLW22VrqtwKgaayRbP": {
             "user_id": "oUnPjZ2k2yuhftbWF7873o",
             "team_id": "oBpVhLW22VrqtwKgaayRbP",
             "display_name": "John Doe"
           }
-        },
-        "deprecated": true
+        }
       },
       "ReplyCommentMentionsProperty": {
         "type": "object",
@@ -16525,14 +16525,14 @@
           "$ref": "#/components/schemas/TeamUser"
         },
         "description": "The Canva users mentioned in the comment.",
+        "deprecated": true,
         "example": {
           "oUnPjZ2k2yuhftbWF7873o:oBpVhLW22VrqtwKgaayRbP": {
             "user_id": "oUnPjZ2k2yuhftbWF7873o",
             "team_id": "oBpVhLW22VrqtwKgaayRbP",
             "display_name": "John Doe"
           }
-        },
-        "deprecated": true
+        }
       },
       "CommentThreadTypeMentionsProperty": {
         "type": "object",
@@ -23125,14 +23125,14 @@
         "$ref": "#/components/schemas/TeamUser"
       },
       "description": "The Canva users mentioned in the comment.",
+      "deprecated": true,
       "example": {
         "oUnPjZ2k2yuhftbWF7873o:oBpVhLW22VrqtwKgaayRbP": {
           "user_id": "oUnPjZ2k2yuhftbWF7873o",
           "team_id": "oBpVhLW22VrqtwKgaayRbP",
           "display_name": "John Doe"
         }
-      },
-      "deprecated": true
+      }
     },
     "CommentEventTypeEnum": {
       "enum": [
@@ -24676,8 +24676,8 @@
         "title": {
           "type": "string",
           "description": "The folder name, as shown in the Canva UI. This property is deprecated, so you should\nuse the \u0060name\u0060 property instead.",
-          "example": "My awesome holiday",
-          "deprecated": true
+          "deprecated": true,
+          "example": "My awesome holiday"
         },
         "name": {
           "type": "string",
@@ -25371,8 +25371,8 @@
         "comment_url": {
           "type": "string",
           "description": "A URL to the design, focused on the new comment.\n\nThe \u0060comment_url\u0060 property is deprecated.\nFor details of the comment event, use the \u0060comment_event\u0060 property instead.",
-          "example": "https://www.canva.com/design/3WCduQdjayTcPVM/z128cqanFu7E3/edit?ui=OdllGgZ4Snnq3MD8uI10bfA",
-          "deprecated": true
+          "deprecated": true,
+          "example": "https://www.canva.com/design/3WCduQdjayTcPVM/z128cqanFu7E3/edit?ui=OdllGgZ4Snnq3MD8uI10bfA"
         },
         "comment": {
           "$ref": "#/components/schemas/CommentEventDeprecated"
@@ -26260,14 +26260,14 @@
         "$ref": "#/components/schemas/TeamUser"
       },
       "description": "The Canva users mentioned in the comment.",
+      "deprecated": true,
       "example": {
         "oUnPjZ2k2yuhftbWF7873o:oBpVhLW22VrqtwKgaayRbP": {
           "user_id": "oUnPjZ2k2yuhftbWF7873o",
           "team_id": "oBpVhLW22VrqtwKgaayRbP",
           "display_name": "John Doe"
         }
-      },
-      "deprecated": true
+      }
     },
     "ReplyCommentMentions": {
       "type": "object",
@@ -26275,14 +26275,14 @@
         "$ref": "#/components/schemas/TeamUser"
       },
       "description": "The Canva users mentioned in the comment.",
+      "deprecated": true,
       "example": {
         "oUnPjZ2k2yuhftbWF7873o:oBpVhLW22VrqtwKgaayRbP": {
           "user_id": "oUnPjZ2k2yuhftbWF7873o",
           "team_id": "oBpVhLW22VrqtwKgaayRbP",
           "display_name": "John Doe"
         }
-      },
-      "deprecated": true
+      }
     },
     "CommentThreadTypeMentions": {
       "type": "object",
@@ -27062,8 +27062,8 @@
             "comment_url": {
               "type": "string",
               "description": "A URL to the design, focused on the new comment.\n\nThe \u0060comment_url\u0060 property is deprecated.\nFor details of the comment event, use the \u0060comment_event\u0060 property instead.",
-              "example": "https://www.canva.com/design/3WCduQdjayTcPVM/z128cqanFu7E3/edit?ui=OdllGgZ4Snnq3MD8uI10bfA",
-              "deprecated": true
+              "deprecated": true,
+              "example": "https://www.canva.com/design/3WCduQdjayTcPVM/z128cqanFu7E3/edit?ui=OdllGgZ4Snnq3MD8uI10bfA"
             },
             "comment": {
               "$ref": "#/components/schemas/CommentEventDeprecated"

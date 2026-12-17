@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "A5627CFC1039E9569E27B43E36EC7FCA544E9F6F2200A6E97938DCAA63D248EAC45B1D2333C314A94D33E2FC1A8DF191C333A71BF9965F4CEE4011E831041152",
+  "descriptionHash": "5F4DBEDAA0F705B938D15C1F4F63C056BD67A00F648490D613964539E8387E90EA3744F72BF0E284FD1F22E4F60AB6E6FB3BE26E04CF0FAB055DCA760AA12A90",
   "descriptionLocation": "../../openapi.fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "CanvaOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Canva.OpenApiClient",

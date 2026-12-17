@@ -10022,6 +10022,7 @@
             "$ref": "#/components/schemas/DesignType"
           },
           "design_id": {
+            "pattern": "^[a-zA-Z0-9_-]{1,50}$",
             "type": "string",
             "description": "The ID of the design you want to attach this comment to.",
             "example": "DAFVztcvd9z"
@@ -13077,6 +13078,7 @@
         "type": "object",
         "properties": {
           "design_id": {
+            "pattern": "^[a-zA-Z0-9_-]{1,50}$",
             "type": "string",
             "description": "The design ID."
           },
@@ -13217,6 +13219,7 @@
         "type": "object",
         "properties": {
           "design_id": {
+            "pattern": "^[a-zA-Z0-9_-]{1,50}$",
             "type": "string",
             "description": "The design ID."
           },
@@ -13982,6 +13985,7 @@
           "parent_folder_id": {
             "maxLength": 50,
             "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]{1,50}$",
             "type": "string",
             "description": "The folder ID of the parent folder. To create a new folder at the top level of a user\u0027s\n[projects](https://www.canva.com/help/find-designs-and-folders/), use the ID \u0060root\u0060.\nTo create it in their Uploads folder, use \u0060uploads\u0060.",
             "example": "FAF2lZtloor"
@@ -14119,6 +14123,7 @@
           "to_folder_id": {
             "maxLength": 50,
             "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]{1,50}$",
             "type": "string",
             "description": "The ID of the folder you want to move the item to (the destination folder).\nIf you want to move the item to the top level of a Canva user\u0027s\n[projects](https://www.canva.com/help/find-designs-and-folders/), use the ID \u0060root\u0060.",
             "example": "FAF2lZtloor"
@@ -14126,6 +14131,7 @@
           "item_id": {
             "maxLength": 50,
             "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_-]{1,50}$",
             "type": "string",
             "description": "The ID of the item you want to move. Currently, video assets are not supported.",
             "example": "Msd59349ff"
@@ -15427,6 +15433,7 @@
         "type": "object",
         "properties": {
           "design_id": {
+            "pattern": "^[a-zA-Z0-9_-]{1,50}$",
             "type": "string",
             "description": "The design ID."
           },
@@ -17675,6 +17682,7 @@
                 "$ref": "#/components/schemas/CreateFromBrandTemplateType"
               },
               "brand_template_id": {
+                "pattern": "^[a-zA-Z0-9_-]{1,50}$",
                 "type": "string",
                 "description": "ID of the input brand template.",
                 "example": "DAFVztcvd9z"
@@ -17777,6 +17785,7 @@
                 "$ref": "#/components/schemas/ImageType"
               },
               "asset_id": {
+                "pattern": "^[a-zA-Z0-9_-]{1,50}$",
                 "type": "string",
                 "description": "\u0060asset_id\u0060 of the image to insert into the template element.",
                 "example": "Msd59349ff"
@@ -18430,6 +18439,7 @@
                 "$ref": "#/components/schemas/DesignTypeInput"
               },
               "asset_id": {
+                "pattern": "^[a-zA-Z0-9_-]{1,50}$",
                 "type": "string",
                 "description": "The ID of an asset to insert into the created design. Currently, this only supports image assets.",
                 "example": "Msd59349ff"
@@ -22681,6 +22691,7 @@
           "$ref": "#/components/schemas/CreateFromBrandTemplateType"
         },
         "brand_template_id": {
+          "pattern": "^[a-zA-Z0-9_-]{1,50}$",
           "type": "string",
           "description": "ID of the input brand template.",
           "example": "DAFVztcvd9z"
@@ -22935,6 +22946,7 @@
           "$ref": "#/components/schemas/ImageType"
         },
         "asset_id": {
+          "pattern": "^[a-zA-Z0-9_-]{1,50}$",
           "type": "string",
           "description": "\u0060asset_id\u0060 of the image to insert into the template element.",
           "example": "Msd59349ff"
@@ -23926,6 +23938,7 @@
           "$ref": "#/components/schemas/DesignTypeInput"
         },
         "asset_id": {
+          "pattern": "^[a-zA-Z0-9_-]{1,50}$",
           "type": "string",
           "description": "The ID of an asset to insert into the created design. Currently, this only supports image assets.",
           "example": "Msd59349ff"

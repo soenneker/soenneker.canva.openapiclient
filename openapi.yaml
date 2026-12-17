@@ -8961,6 +8961,7 @@ components:
         brand_template_id:
           description: ID of the input brand template.
           example: DAFVztcvd9z
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         title:
           description: |-
@@ -9402,6 +9403,7 @@ components:
         asset_id:
           description: '`asset_id` of the image to insert into the template element.'
           example: Msd59349ff
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
       required:
       - asset_id
@@ -10132,6 +10134,7 @@ components:
         design_id:
           description: The ID of the design you want to attach this comment to.
           example: DAFVztcvd9z
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
       required:
       - design_id
@@ -11257,6 +11260,7 @@ components:
           description: "The ID of an asset to insert into the created design. Currently,\
             \ this only supports image assets."
           example: Msd59349ff
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         title:
           description: The name of the design.
@@ -12559,6 +12563,7 @@ components:
       properties:
         design_id:
           description: The design ID.
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         format:
           $ref: '#/components/schemas/ExportFormat'
@@ -12968,6 +12973,7 @@ components:
       properties:
         design_id:
           description: The design ID.
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         dimensions:
           $ref: '#/components/schemas/PrintPartnerExportDimensions'
@@ -13507,6 +13513,7 @@ components:
           example: FAF2lZtloor
           maxLength: 50
           minLength: 1
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
       required:
       - name
@@ -13642,6 +13649,7 @@ components:
           example: FAF2lZtloor
           maxLength: 50
           minLength: 1
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         item_id:
           description: "The ID of the item you want to move. Currently, video assets\
@@ -13649,6 +13657,7 @@ components:
           example: Msd59349ff
           maxLength: 50
           minLength: 1
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
       required:
       - item_id
@@ -14971,6 +14980,7 @@ components:
       properties:
         design_id:
           description: The design ID.
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
           type: string
         design_type:
           $ref: '#/components/schemas/DesignTypeInput'

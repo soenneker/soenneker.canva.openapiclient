@@ -745,9 +745,13 @@ paths:
   /v1/assets/{assetId}:
     delete:
       description: |-
-        You can delete an asset by specifying its `assetId`. This operation mirrors the behavior
-        in the Canva UI. Deleting an item moves it to the trash.
-        Deleting an asset doesn't remove it from designs that already use it.
+        Deletes an asset using its `assetId`. Deleting an image moves it to the trash, but
+        deleting a video skips the trash.
+        Deleting an asset doesn't remove it from designs that already use it. If the asset has
+        already been deleted, the request returns a `404` error with the `asset_not_found` code.
+
+        NOTE: Service apps can't restore deleted assets, so deleting an asset with a service app
+        can't be undone.
       operationId: deleteAsset
       parameters:
       - description: The ID of the asset.
@@ -787,11 +791,14 @@ paths:
                 $ref: '#/components/schemas/Error'
           description: Error Response
       security:
+      - oauthClientCredentials:
+        - service:asset:write
       - oauthAuthCode:
         - asset:write
       tags:
       - asset
       x-rate-limit-per-client-user: 30
+      x-rate-limit-per-client-credential: 100
     get:
       description: You can retrieve the metadata of an asset by specifying its `assetId`.
       operationId: getAsset
@@ -837,11 +844,14 @@ paths:
                 $ref: '#/components/schemas/Error'
           description: Error Response
       security:
+      - oauthClientCredentials:
+        - service:asset:read
       - oauthAuthCode:
         - asset:read
       tags:
       - asset
       x-rate-limit-per-client-user: 100
+      x-rate-limit-per-client-credential: 100
     patch:
       description: |-
         You can update the name and tags of an asset by specifying its `assetId`. Updating the tags
@@ -894,11 +904,14 @@ paths:
                 $ref: '#/components/schemas/Error'
           description: Error Response
       security:
+      - oauthClientCredentials:
+        - service:asset:write
       - oauthAuthCode:
         - asset:write
       tags:
       - asset
       x-rate-limit-per-client-user: 30
+      x-rate-limit-per-client-credential: 100
   /v1/asset-uploads:
     post:
       description: |-
@@ -2456,6 +2469,65 @@ paths:
       - design
       x-rate-limit-per-client-user: 20
   /v1/designs/{designId}:
+    delete:
+      description: |-
+        Deletes a design with the specified `designId` by moving it to the user's
+        [Trash](https://www.canva.com/help/deleted-designs/).
+
+        The design isn't permanently deleted immediately. The user can restore the design
+        from their trash for 30 days, after which it's permanently deleted and can't be
+        recovered.
+
+        To delete a design, the user must be able to delete it in the Canva editor
+        (for example, because they own the design, or because they're an owner or
+        administrator of the design's team).
+      operationId: deleteDesign
+      parameters:
+      - description: The design ID.
+        explode: false
+        in: path
+        name: designId
+        required: true
+        schema:
+          pattern: "^[a-zA-Z0-9_-]{1,50}$"
+          type: string
+        style: simple
+      responses:
+        "204":
+          description: OK
+        "403":
+          content:
+            application/json:
+              examples:
+                design_access_forbidden:
+                  $ref: '#/components/examples/DesignAccessForbiddenError'
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              examples:
+                design_id_not_found:
+                  $ref: '#/components/examples/DesignIdNotFoundError'
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not Found
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error Response
+      security:
+      - oauthClientCredentials:
+        - service:design:content:write
+      - oauthAuthCode:
+        - design:content:write
+      tags:
+      - design
+      x-rate-limit-per-client-user: 20
+      x-rate-limit-per-client-credential: 50
     get:
       description: "Gets the metadata for a design. This includes owner information,\
         \ URLs for editing and viewing, and thumbnail information."
@@ -15614,7 +15686,7 @@ components:
             service:design:meta:read: View the metadata of the app's designs.
             service:folder:write: "Move designs, assets, and folders between folders\
               \ on the app's behalf."
-            service:asset:write: Upload assets on the app's behalf.
+            service:asset:write: "Upload, update, or delete assets on the app's behalf."
             service:asset:read: "View the metadata for the app's assets, such as uploaded\
               \ images."
             service:brandtemplate:meta:read: View the metadata of the brand templates

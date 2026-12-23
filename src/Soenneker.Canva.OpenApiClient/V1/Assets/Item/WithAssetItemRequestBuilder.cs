@@ -34,7 +34,7 @@ namespace Soenneker.Canva.OpenApiClient.V1.Assets.Item
         {
         }
         /// <summary>
-        /// You can delete an asset by specifying its `assetId`. This operation mirrors the behaviorin the Canva UI. Deleting an item moves it to the trash.Deleting an asset doesn&apos;t remove it from designs that already use it.
+        /// Deletes an asset using its `assetId`. Deleting an image moves it to the trash, butdeleting a video skips the trash.Deleting an asset doesn&apos;t remove it from designs that already use it. If the asset hasalready been deleted, the request returns a `404` error with the `asset_not_found` code.NOTE: Service apps can&apos;t restore deleted assets, so deleting an asset with a service appcan&apos;t be undone.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -116,7 +116,7 @@ namespace Soenneker.Canva.OpenApiClient.V1.Assets.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Canva.OpenApiClient.Models.UpdateAssetResponse>(requestInfo, global::Soenneker.Canva.OpenApiClient.Models.UpdateAssetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// You can delete an asset by specifying its `assetId`. This operation mirrors the behaviorin the Canva UI. Deleting an item moves it to the trash.Deleting an asset doesn&apos;t remove it from designs that already use it.
+        /// Deletes an asset using its `assetId`. Deleting an image moves it to the trash, butdeleting a video skips the trash.Deleting an asset doesn&apos;t remove it from designs that already use it. If the asset hasalready been deleted, the request returns a `404` error with the `asset_not_found` code.NOTE: Service apps can&apos;t restore deleted assets, so deleting an asset with a service appcan&apos;t be undone.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

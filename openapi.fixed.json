@@ -919,7 +919,7 @@
         "tags": [
           "asset"
         ],
-        "description": "You can delete an asset by specifying its \u0060assetId\u0060. This operation mirrors the behavior\nin the Canva UI. Deleting an item moves it to the trash.\nDeleting an asset doesn\u0027t remove it from designs that already use it.",
+        "description": "Deletes an asset using its \u0060assetId\u0060. Deleting an image moves it to the trash, but\ndeleting a video skips the trash.\nDeleting an asset doesn\u0027t remove it from designs that already use it. If the asset has\nalready been deleted, the request returns a \u0060404\u0060 error with the \u0060asset_not_found\u0060 code.\n\nNOTE: Service apps can\u0027t restore deleted assets, so deleting an asset with a service app\ncan\u0027t be undone.",
         "operationId": "DeleteAsset",
         "parameters": [
           {
@@ -980,12 +980,18 @@
         },
         "security": [
           {
+            "oauthClientCredentials": [
+              "service:asset:write"
+            ]
+          },
+          {
             "oauthAuthCode": [
               "asset:write"
             ]
           }
         ],
-        "x-rate-limit-per-client-user": 30
+        "x-rate-limit-per-client-user": 30,
+        "x-rate-limit-per-client-credential": 100
       },
       "get": {
         "tags": [
@@ -1059,12 +1065,18 @@
         },
         "security": [
           {
+            "oauthClientCredentials": [
+              "service:asset:read"
+            ]
+          },
+          {
             "oauthAuthCode": [
               "asset:read"
             ]
           }
         ],
-        "x-rate-limit-per-client-user": 100
+        "x-rate-limit-per-client-user": 100,
+        "x-rate-limit-per-client-credential": 100
       },
       "patch": {
         "tags": [
@@ -1147,12 +1159,18 @@
         },
         "security": [
           {
+            "oauthClientCredentials": [
+              "service:asset:write"
+            ]
+          },
+          {
             "oauthAuthCode": [
               "asset:write"
             ]
           }
         ],
-        "x-rate-limit-per-client-user": 30
+        "x-rate-limit-per-client-user": 30,
+        "x-rate-limit-per-client-credential": 100
       }
     },
     "/v1/asset-uploads": {
@@ -3181,6 +3199,84 @@
       }
     },
     "/v1/designs/{designId}": {
+      "delete": {
+        "tags": [
+          "design"
+        ],
+        "description": "Deletes a design with the specified \u0060designId\u0060 by moving it to the user\u0027s\n[Trash](https://www.canva.com/help/deleted-designs/).\n\nThe design isn\u0027t permanently deleted immediately. The user can restore the design\nfrom their trash for 30 days, after which it\u0027s permanently deleted and can\u0027t be\nrecovered.\n\nTo delete a design, the user must be able to delete it in the Canva editor\n(for example, because they own the design, or because they\u0027re an owner or\nadministrator of the design\u0027s team).",
+        "operationId": "DeleteDesign",
+        "parameters": [
+          {
+            "name": "designId",
+            "in": "path",
+            "description": "The design ID.",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-zA-Z0-9_-]{1,50}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "OK"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "design_access_forbidden": {
+                    "$ref": "#/components/examples/DesignAccessForbiddenError"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "design_id_not_found": {
+                    "$ref": "#/components/examples/DesignIdNotFoundError"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauthClientCredentials": [
+              "service:design:content:write"
+            ]
+          },
+          {
+            "oauthAuthCode": [
+              "design:content:write"
+            ]
+          }
+        ],
+        "x-rate-limit-per-client-user": 20,
+        "x-rate-limit-per-client-credential": 50
+      },
       "get": {
         "tags": [
           "design"
@@ -22361,7 +22457,7 @@
               "service:design:content:read": "View the contents of the app\u0027s designs.",
               "service:design:meta:read": "View the metadata of the app\u0027s designs.",
               "service:folder:write": "Move designs, assets, and folders between folders on the app\u0027s behalf.",
-              "service:asset:write": "Upload assets on the app\u0027s behalf.",
+              "service:asset:write": "Upload, update, or delete assets on the app\u0027s behalf.",
               "service:asset:read": "View the metadata for the app\u0027s assets, such as uploaded images.",
               "service:brandtemplate:meta:read": "View the metadata of the brand templates associated with the developer\u0027s brand.",
               "service:brandtemplate:content:read": "Read the content of the brand templates associated with the developer\u0027s brand."

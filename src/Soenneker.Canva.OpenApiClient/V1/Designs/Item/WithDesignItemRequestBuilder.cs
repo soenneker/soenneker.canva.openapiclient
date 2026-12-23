@@ -70,6 +70,32 @@ namespace Soenneker.Canva.OpenApiClient.V1.Designs.Item
         {
         }
         /// <summary>
+        /// Deletes a design with the specified `designId` by moving it to the user&apos;s[Trash](https://www.canva.com/help/deleted-designs/).The design isn&apos;t permanently deleted immediately. The user can restore the designfrom their trash for 30 days, after which it&apos;s permanently deleted and can&apos;t berecovered.To delete a design, the user must be able to delete it in the Canva editor(for example, because they own the design, or because they&apos;re an owner oradministrator of the design&apos;s team).
+        /// </summary>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Soenneker.Canva.OpenApiClient.Models.Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Soenneker.Canva.OpenApiClient.Models.Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::Soenneker.Canva.OpenApiClient.Models.Error">When receiving a 4XX or 5XX status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToDeleteRequestInformation(requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Soenneker.Canva.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
+                { "404", global::Soenneker.Canva.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
+                { "XXX", global::Soenneker.Canva.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
         /// Gets the metadata for a design. This includes owner information, URLs for editing and viewing, and thumbnail information.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Canva.OpenApiClient.Models.GetDesignResponse"/></returns>
@@ -95,6 +121,25 @@ namespace Soenneker.Canva.OpenApiClient.V1.Designs.Item
                 { "XXX", global::Soenneker.Canva.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Soenneker.Canva.OpenApiClient.Models.GetDesignResponse>(requestInfo, global::Soenneker.Canva.OpenApiClient.Models.GetDesignResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Deletes a design with the specified `designId` by moving it to the user&apos;s[Trash](https://www.canva.com/help/deleted-designs/).The design isn&apos;t permanently deleted immediately. The user can restore the designfrom their trash for 30 days, after which it&apos;s permanently deleted and can&apos;t berecovered.To delete a design, the user must be able to delete it in the Canva editor(for example, because they own the design, or because they&apos;re an owner oradministrator of the design&apos;s team).
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            return requestInfo;
         }
         /// <summary>
         /// Gets the metadata for a design. This includes owner information, URLs for editing and viewing, and thumbnail information.

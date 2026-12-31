@@ -3925,6 +3925,9 @@
                   "design_generation_invalid_request_v2": {
                     "$ref": "#/components/examples/InvalidDesignGenerationRequestErrorV2"
                   },
+                  "design_generation_malformed_request_v2": {
+                    "$ref": "#/components/examples/MalformedDesignGenerationRequestErrorV2"
+                  },
                   "design_generation_invalid_attachment_v2": {
                     "$ref": "#/components/examples/InvalidDesignGenerationInputErrorV2"
                   },
@@ -21023,6 +21026,13 @@
               "message": "The design couldn\u0027t be generated. Please try again."
             }
           }
+        }
+      },
+      "MalformedDesignGenerationRequestErrorV2": {
+        "summary": "The request format is invalid",
+        "value": {
+          "code": "invalid_field",
+          "message": "The design generation request is invalid. Check the request format and try again."
         }
       },
       "InvalidDesignGenerationRequestErrorV2": {

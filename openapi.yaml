@@ -3060,6 +3060,8 @@ paths:
               examples:
                 design_generation_invalid_request_v2:
                   $ref: '#/components/examples/InvalidDesignGenerationRequestErrorV2'
+                design_generation_malformed_request_v2:
+                  $ref: '#/components/examples/MalformedDesignGenerationRequestErrorV2'
                 design_generation_invalid_attachment_v2:
                   $ref: '#/components/examples/InvalidDesignGenerationInputErrorV2'
                 design_generation_too_many_inputs_v2:
@@ -6797,6 +6799,12 @@ components:
           error:
             code: generation_failed
             message: The design couldn't be generated. Please try again.
+    MalformedDesignGenerationRequestErrorV2:
+      summary: The request format is invalid
+      value:
+        code: invalid_field
+        message: The design generation request is invalid. Check the request format
+          and try again.
     InvalidDesignGenerationRequestErrorV2:
       summary: The request contains an invalid field
       value:
